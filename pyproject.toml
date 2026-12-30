@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manufacturing-execution-platform"
+version = "0.1.0"
+description = "Local MES, QMS and PLM execution workbench with simulated equipment connectors"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+forgeline = "mes_platform.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mes_platform*", "tools*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+mes_platform = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.unittest]
+start-directory = "tests"
